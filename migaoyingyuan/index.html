@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>米高影院_米高影院影城排片与会员服务_米高影院观影指南</title>
+<meta name="description" content="米高影院品牌官网，提供米高影院影城排片查询、会员权益、观影服务与最新上映资讯，了解米高影院在线购票与亲子观影体验。">
+<meta name="keywords" content="米高影院,米高影院影城,米高影院排片,米高影院会员,米高影院观影指南">
+<meta name="theme-color" content="#12343f">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#0f6f6c;
+  --brand-dark:#0b4f4d;
+  --brand-light:#e6f4f2;
+  --accent:#e8862f;
+  --ink:#16323a;
+  --muted:#5d757c;
+  --line:#d8e6e4;
+  --bg:#f4faf9;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(15,111,108,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.skip-link{position:absolute;left:-9999px;top:0;background:#fff;padding:.6rem 1rem;z-index:99}
+.skip-link:focus{left:1rem;top:1rem}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,250,249,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1.2rem;padding:.75rem 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.25rem;letter-spacing:.5px;color:var(--brand-dark)}
+.logo .mark{
+  width:2.4rem;height:2.4rem;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),#21a39c);color:#fff;font-size:.95rem;font-weight:700;
+  box-shadow:0 6px 16px rgba(15,111,108,.28);
+}
+.nav-toggle{
+  margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.45rem .7rem;display:none;color:var(--brand-dark);font-weight:600;
+}
+.site-nav{display:flex;gap:.2rem;flex-wrap:wrap;margin-left:auto}
+.site-nav a{
+  padding:.45rem .8rem;border-radius:999px;font-size:.95rem;color:var(--ink);
+  transition:background .2s,color .2s;
+}
+.site-nav a:hover{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+.site-nav a.active{background:var(--brand);color:#fff}
+.search-box{margin-left:auto;display:flex;gap:.4rem;align-items:center}
+.search-box input{
+  width:clamp(150px,18vw,220px);padding:.45rem .7rem;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);font-size:.9rem;
+}
+.search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(15,111,108,.15)}
+.search-box button{
+  border:none;background:var(--brand);color:#fff;border-radius:999px;padding:.45rem .9rem;font-size:.9rem;
+  transition:background .2s,transform .15s;
+}
+.search-box button:hover{background:var(--brand-dark)}
+.search-box button:active{transform:scale(.97)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(232,134,47,.16),transparent 55%),
+    radial-gradient(circle at 10% 80%,rgba(15,111,108,.20),transparent 60%),
+    linear-gradient(160deg,#0b3b44 0%,#0f6f6c 55%,#0f4d63 100%);
+  color:#fff;padding:clamp(3rem,7vw,5.5rem) 0 clamp(2.6rem,6vw,4.5rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.hero h1{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.25;margin:0 0 1rem;letter-spacing:.5px}
+.hero h1 span{color:#ffd08a}
+.hero p{color:rgba(255,255,255,.88);max-width:56ch;margin:0 0 1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.7rem 1.4rem;
+  font-weight:700;font-size:.95rem;border:1px solid transparent;transition:transform .15s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(232,134,47,.35)}
+.btn-primary:hover{background:#d8752a;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);text-decoration:none}
+.hero-stats{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap}
+.hero-stats div{min-width:96px}
+.hero-stats strong{display:block;font-size:1.5rem;color:#ffd08a}
+.hero-stats span{font-size:.85rem;color:rgba(255,255,255,.78)}
+.hero-figure{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-figure figcaption{
+  position:absolute;left:1rem;bottom:1rem;right:1rem;
+  background:rgba(11,59,68,.78);backdrop-filter:blur(6px);
+  padding:.6rem .9rem;border-radius:12px;font-size:.82rem;color:#e9fbf8;
+}
+
+/* Section base */
+.section{padding:clamp(2.6rem,5vw,4.5rem) 0}
+.section-head{margin-bottom:1.8rem;max-width:70ch}
+.section-head .eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--brand);background:var(--brand-light);padding:.25rem .7rem;border-radius:999px;margin-bottom:.7rem;
+}
+.section-head h2{font-size:clamp(1.4rem,2.4vw,2rem);margin:0 0 .6rem;line-height:1.35}
+.section-head p{color:var(--muted);margin:0}
+
+/* Filters */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.6rem;align-items:center}
+.filter-label{font-size:.85rem;color:var(--muted);margin-right:.3rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:.4rem 1rem;border-radius:999px;font-size:.88rem;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+
+/* Movie grid */
+.grid{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  box-shadow:0 2px 10px rgba(15,111,108,.05);display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#bfe3de}
+.card-media{position:relative;overflow:hidden;background:#dfeeec}
+.card-media img{aspect-ratio:3/4;object-fit:cover;width:100%;transition:transform .5s ease}
+.card:hover .card-media img{transform:scale(1.06)}
+.badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(11,79,77,.92);color:#fff;
+  font-size:.72rem;padding:.2rem .6rem;border-radius:999px;letter-spacing:.5px;
+}
+.card-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1.05rem;line-height:1.4}
+.card-meta{font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem .8rem}
+.card-body p{margin:0;font-size:.9rem;color:#3d585f;flex:1}
+.card-actions{display:flex;gap:.5rem;align-items:center;margin-top:.4rem;flex-wrap:wrap}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.32rem .75rem;font-size:.82rem;color:var(--ink);
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .18s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.mini-btn.liked{background:#fdeee0;border-color:#f0c39a;color:#b35c14;font-weight:600}
+.mini-btn.saved{background:var(--brand-light);border-color:#a5d8d2;color:var(--brand-dark);font-weight:600}
+.star{font-size:.9rem}
+
+/* Intro split */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.split figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.split figure img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.split figure figcaption{font-size:.82rem;color:var(--muted);padding:.6rem .2rem 0}
+.text-block p{color:#32505a}
+.text-list{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.7rem}
+.text-list li{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;font-size:.93rem;
+  display:flex;gap:.7rem;align-items:flex-start;
+}
+.text-list li b{color:var(--brand-dark)}
+
+/* Service cards */
+.service-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.service{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.2rem;
+  transition:transform .2s,box-shadow .2s;
+}
+.service:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.service .ico{
+  width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand-dark);font-weight:800;margin-bottom:.7rem;
+}
+.service h3{margin:0 0 .4rem;font-size:1.05rem}
+.service p{margin:0;font-size:.9rem;color:var(--muted)}
+
+/* Tiers / timeline */
+.timeline{display:grid;gap:1rem;border-left:2px dashed #b8ded9;padding-left:1.4rem;margin-left:.4rem}
+.tl-item{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.tl-item::before{
+  content:"";position:absolute;left:-1.78rem;top:1.2rem;width:.8rem;height:.8rem;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px #fdeee0;
+}
+.tl-item time{font-size:.8rem;color:var(--brand);font-weight:700;letter-spacing:.5px}
+.tl-item h3{margin:.25rem 0 .35rem;font-size:1rem}
+.tl-item p{margin:0;font-size:.9rem;color:var(--muted)}
+
+/* FAQ */
+.faq{display:grid;gap:.75rem;max-width:900px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.qa button{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.1rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-weight:700;color:var(--ink);font-size:.98rem;
+}
+.qa button:hover{background:#f3fbfa}
+.qa button .plus{color:var(--brand);font-size:1.2rem;transition:transform .25s}
+.qa.open button .plus{transform:rotate(45deg)}
+.qa .answer{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.qa.open .answer{max-height:420px;padding-bottom:1rem}
+.qa .answer p{margin:0;font-size:.92rem;color:var(--muted)}
+
+/* CTA band */
+.cta{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand));
+  color:#fff;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);
+  display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:center;
+  box-shadow:var(--shadow);
+}
+.cta h2{margin:0 0 .5rem;font-size:clamp(1.3rem,2.2vw,1.8rem)}
+.cta p{margin:0;color:rgba(255,255,255,.88);max-width:52ch}
+
+/* Footer */
+.site-footer{background:#0b2b33;color:#c3dcd9;padding:clamp(2.2rem,4vw,3.2rem) 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.site-footer p{margin:0 0 .6rem;font-size:.9rem;color:#a9c8c4}
+.footer-links{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.footer-links a{color:#a9c8c4;font-size:.9rem}
+.footer-links a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8fb0ac;
+}
+
+/* Toast & top btn */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:#0b2b33;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:3rem;height:3rem;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;z-index:70;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px);background:var(--brand-dark)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{order:-1}
+  .split{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;gap:.35rem}
+  .site-nav{
+    display:none;width:100%;flex-direction:column;gap:.15rem;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:.5rem;margin-top:.5rem;
+  }
+  .site-nav.open{display:flex}
+  .site-nav a{width:100%}
+  .search-box{width:100%;margin-left:0}
+  .search-box input{flex:1;width:auto}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.1rem}
+  .cta{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:480px){
+  .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="米高影院 首页">
+      <span class="mark" aria-hidden="true">MG</span>
+      <span>米高影院</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">☰ 菜单</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <a href="#hot">正在热映</a>
+      <a href="#about">品牌故事</a>
+      <a href="#service">观影服务</a>
+      <a href="#news">影讯日历</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="search-box" role="search">
+      <label for="searchInput" class="skip-link">搜索影片</label>
+      <input id="searchInput" type="search" placeholder="搜索片名或类型" autocomplete="off">
+      <button id="searchBtn" type="button">搜索</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>米高影院：把每一场电影，都放进<span>好银幕与好座位</span>里</h1>
+        <p>米高影院以稳定放映、舒适座椅与贴心服务为核心，覆盖激光影厅、杜比环绕声、亲子专场与会员专属场。无论你是首映夜赶来，还是周末想安静看一场文艺片，米高影院都提供清晰的排片、便捷的在线选座与全程有人值守的观影环境。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#hot">查看米高影院排片</a>
+          <a class="btn btn-ghost" href="#service">了解会员权益</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>18</strong><span>座城市影城</span></div>
+          <div><strong>126</strong><span>块激光银幕</span></div>
+          <div><strong>4K</strong><span>高帧率厅配置</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=70" alt="米高影院影厅内的观众席与放映银幕，灯光渐暗准备开场">
+        <figcaption>米高影院激光厅：银幕亮度均匀，暗部层次清晰，适合长片与动作大片。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="hot">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Now Showing</span>
+        <h2>米高影院正在热映与即将上映</h2>
+        <p>以下为米高影院今日与本周排片精选。可按类型筛选、给喜欢的影片点赞或收藏，收藏后会保留在当前页面，便于你对照场次时间。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="影片类型筛选">
+        <span class="filter-label">类型筛选：</span>
+        <button class="chip active" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="动作" type="button">动作</button>
+        <button class="chip" data-filter="动画" type="button">动画</button>
+        <button class="chip" data-filter="剧情" type="button">剧情</button>
+        <button class="chip" data-filter="悬疑" type="button">悬疑</button>
+        <button class="chip" data-filter="纪录片" type="button">纪录片</button>
+      </div>
+
+      <div class="grid" id="movieGrid">
+        <article class="card" data-type="动作" data-title="深海追光 4K 巨幕版">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=70" alt="米高影院正在热映的动作片《深海追光》海报画面，银幕光影与观众席">
+            <span class="badge">4K 巨幕厅</span>
+          </div>
+          <div class="card-body">
+            <h3>深海追光 4K 巨幕版</h3>
+            <div class="card-meta"><span>动作 / 冒险</span><span>134 分钟</span></div>
+            <p>米高影院巨幕厅独家排映，深海救援题材，低频声场饱满，建议选择第 6 至第 9 排中间座位。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button"><span class="star">👍</span><span class="num">128</span></button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="动画" data-title="星河列车物语">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=70" alt="米高影院动画电影《星河列车物语》的星空画面与影院座位">
+            <span class="badge">亲子专场</span>
+          </div>
+          <div class="card-body">
+            <h3>星河列车物语</h3>
+            <div class="card-meta"><span>动画 / 家庭</span><span>102 分钟</span></div>
+            <p>周末上午设有米高影院亲子专场，音量调低、灯光柔化，适合 4 岁以上儿童与家长共同观影。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button"><span class="star">👍</span><span class="num">96</span></button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="剧情" data-title="长街以北">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="米高影院剧情片《长街以北》的电影胶片与暖色调画面">
+            <span class="badge">会员点映</span>
+          </div>
+          <div class="card-body">
+            <h3>长街以北</h3>
+            <div class="card-meta"><span>剧情 / 文艺</span><span>118 分钟</span></div>
+            <p>米高影院会员专场放映，映后设有 15 分钟交流环节，适合喜欢克制叙事与长镜头的观众。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button"><span class="star">👍</span><span class="num">74</span></button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="悬疑" data-title="第七十三号房间">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=70" alt="米高影院悬疑片《第七十三号房间》的暗调影院走廊与放映机">
+            <span class="badge">深夜场</span>
+          </div>
+          <div class="card-body">
+            <h3>第七十三号房间</h3>
+            <div class="card-meta"><span>悬疑 / 犯罪</span><span>121 分钟</span></div>
+            <p>米高影院深夜场排映，杜比环绕声厅立体定位准确，对白清晰，适合推理爱好者。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button"><span class="star">👍</span><span class="num">143</span></button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="纪录片" data-title="海岸线手记">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=70" alt="米高影院纪录片《海岸线手记》的海岸实拍画面与银幕放映">
+            <span class="badge">限定放映</span>
+          </div>
+          <div class="card-body">
+            <h3>海岸线手记</h3>
+            <div class="card-meta"><span>纪录片 / 自然</span><span>95 分钟</span></div>
+            <p>米高影院限定一周排映，画质修复版本，海面高光与礁石暗部过渡自然，适合安静观看。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button"><span class="star">👍</span><span class="num">58</span></button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="动作" data-title="零点回环">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=800&q=70" alt="米高影院动作片《零点回环》的快节奏画面与影院观众">
+            <span class="badge">高帧率厅</span>
+          </div>
+          <div class="card-body">
+            <h3>零点回环</h3>
+            <div class="card-meta"><span>动作 / 科幻</span><span>129 分钟</span></div>
+            <p>米高影院高帧率厅放映，高速镜头更顺滑，建议避开前排以免仰视角度过大。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button"><span class="star">👍</span><span class="num">112</span></button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="noResult" hidden style="margin-top:1.2rem;color:var(--muted)">没有找到匹配的影片，请更换关键词或切换类型筛选。</p>
+    </div>
+  </section>
+
+  <section class="section" id="about" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap split">
+      <div class="text-block">
+        <div class="section-head" style="margin-bottom:1rem">
+          <span class="eyebrow">Brand Story</span>
+          <h2>米高影院为什么值得反复来</h2>
+        </div>
+        <p>米高影院从第一间 6 厅影城起步，始终把三件事放在排片与装修之前：放映稳定、座椅舒适、动线安静。我们坚持每场放映前做亮度与声道校准，每季度更换易损座椅皮面，并把影厅入口的缓冲通道做宽，减少后入观众对前排的干扰。</p>
+        <p>在内容编排上，米高影院不把商业大片和文艺小品对立起来。我们把黄金时段留给热门影片，把工作日上午留给重映与经典修复，把深夜场留给悬疑与惊悚，让不同观影习惯的人，都能在米高影院找到合适的场次。</p>
+        <ul class="text-list">
+          <li><b>放映校准</b>米高影院每场次开场前进行亮度、对比与声道抽检，减少画面发灰与对白糊音。</li>
+          <li><b>座椅与间距</b>行距比常规影厅加宽 8 厘米，长片观影腿部更舒展，走位不易碰椅。</li>
+          <li><b>安静动线</b>米高影院影厅入口设双层门与缓冲走廊，迟到观众入场对放映干扰更低。</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=1100&q=70" alt="米高影院影城售票与休息区的实景，暖色灯光与整洁的座椅">
+        <figcaption>米高影院影城休息区：取票、候场与轻食选购集中在同一层，动线不交叉。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="service">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Services</span>
+        <h2>米高影院观影服务与会员权益</h2>
+        <p>米高影院把服务拆成可预期的细节：选座、取票、观影、离场，每一步都尽量减少等待与不确定。</p>
+      </div>
+      <div class="service-grid">
+        <article class="service">
+          <div class="ico" aria-hidden="true">01</div>
+          <h3>在线选座与扫码入场</h3>
+          <p>支持一键选座、场次提醒与改签提示。米高影院取票机与前台同步，扫码可快速入场，减少排队时间。</p>
+        </article>
+        <article class="service">
+          <div class="ico" aria-hidden="true">02</div>
+          <h3>米高影院会员体系</h3>
+          <p>会员享受工作日折扣、优先选座、生日月双倍积分与专属点映通知。积分可兑换饮品与周边礼盒。</p>
+        </article>
+        <article class="service">
+          <div class="ico" aria-hidden="true">03</div>
+          <h3>亲子专场与儿童座椅</h3>
+          <p>米高影院周末安排亲子专场，配备增高坐垫与安静观影提示卡，音量较常规场次下调。</p>
+        </article>
+        <article class="service">
+          <div class="ico" aria-hidden="true">04</div>
+          <h3>无障碍与陪同座位</h3>
+          <p>米高影院每厅预留无障碍座位与陪同席，可提前电话登记，工作人员协助引导入场。</p>
+        </article>
+        <article class="service">
+          <div class="ico" aria-hidden="true">05</div>
+          <h3>映后交流与主题影展</h3>
+          <p>每月策划主题影展与映后交流，涵盖修复片、独立纪录与导演对谈，会员优先报名。</p>
+        </article>
+        <article class="service">
+          <div class="ico" aria-hidden="true">06</div>
+          <h3>轻食与禁止外带管理</h3>
+          <p>米高影院提供低气味轻食，气味浓烈食品需在影厅外食用，保障密闭空间内观影体验。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="news" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Screening Calendar</span>
+        <h2>米高影院影讯日历与活动排期</h2>
+        <p>以下为米高影院近期活动安排，时间与场次可能随拷贝到店情况调整，以影城当日公示为准。</p>
+      </div>
+      <div class="timeline">
+        <article class="tl-item">
+          <time datetime="2026-12-05">2026 年 12 月 5 日</time>
+          <h3>米高影院冬季修复影展启动</h3>
+          <p>连续三个周末放映经典修复版本，配映后 15 分钟导赏。米高影院会员可提前 48 小时选座。</p>
+        </article>
+        <article class="tl-item">
+          <time datetime="2026-12-12">2026 年 12 月 12 日</time>
+          <h3>亲子观影日：动画专场加场</h3>
+          <p>米高影院上午设两场亲子专场，凭会员码可获儿童增高坐垫与简易观影手册。</p>
+        </article>
+        <article class="tl-item">
+          <time datetime="2026-12-19">2026 年 12 月 19 日</time>
+          <h3>深夜悬疑马拉松</h3>
+          <p>米高影院深夜连映三场悬疑片，中途设 20 分钟休息，提供热饮兑换与座位保留服务。</p>
+        </article>
+        <article class="tl-item">
+          <time datetime="2026-12-26">2026 年 12 月 26 日</time>
+          <h3>年度会员回馈专场</h3>
+          <p>米高影院开放年度积分兑换窗口，会员可兑换饮品、周边与次年选座优先权。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>米高影院常见问题</h2>
+        <p>关于排片、退改、会员与入场规则，先看这里能解决多数疑问。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="qa">
+          <button type="button" aria-expanded="false">米高影院排片每天几点更新？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="answer"><p>米高影院通常在前一日 18:00 前后发布次日排片，遇到临时拷贝调整会在开场前两小时更新，建议以影城现场公示与在线排片页为准。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">米高影院会员的折扣怎么计算？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="answer"><p>米高影院会员在工作日非节日场次享受固定折扣，周末与首映夜另有会员价。特殊厅型如巨幕、高帧率厅按影城公示加价，折扣可与积分抵扣同享。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">带儿童看电影有哪些须知？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="answer"><p>米高影院亲子专场允许儿童使用增高坐垫，建议提前到前台领取。为避免影响他人，非亲子场次请尽量选择靠边座位，并及时安抚孩子情绪。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">影厅内可以带外带食物吗？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="answer"><p>米高影院允许携带无异味、低噪音的零食与饮品。气味浓烈或外包装摩擦声大的食物，请在影厅外食用，工作人员会协助引导。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">迟到入场怎么办？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="answer"><p>米高影院开场后仍可入场，入口处设有应急照明与引导标识。建议迟到观众从后排走道进入，尽量坐至空位，避免长时间遮挡银幕。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>把下一场电影交给米高影院</h2>
+          <p>查排片、选座位、领会员券，一次完成。米高影院会持续更新影讯与专场活动，也欢迎你把观影体验反馈给我们。</p>
+        </div>
+        <a class="btn btn-primary" href="#hot">返回米高影院排片</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>米高影院</h3>
+        <p>米高影院品牌官网，聚合影城排片、会员权益与观影服务信息，帮助观众更清晰地安排每一场观影。</p>
+        <p>营业时间：每日 09:30—次日 01:00</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul class="footer-links">
+          <li><a href="#hot">米高影院正在热映</a></li>
+          <li><a href="#about">米高影院品牌故事</a></li>
+          <li><a href="#service">米高影院观影服务</a></li>
+          <li><a href="#news">米高影院影讯日历</a></li>
+          <li><a href="#faq">米高影院常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>观影提示</h3>
+        <ul class="footer-links">
+          <li><a href="#faq">退改与改签说明</a></li>
+          <li><a href="#service">无障碍座位登记</a></li>
+          <li><a href="#service">亲子专场座位选择</a></li>
+          <li><a href="#faq">影厅外食规定</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 米高影院 · 品牌官方页面</span>
+      <span>米高影院 · 看电影，把好银幕与好座位留给每一场</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && siteNav.classList.contains('open')){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+  }
+
+  /* 搜索过滤 */
+  var input = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#movieGrid .card'));
+  var noResult = document.getElementById('noResult');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = (input.value || '').trim().toLowerCase();
+    var visibleCount = 0;
+    cards.forEach(function(card){
+      var title = (card.dataset.title || '').toLowerCase();
+      var type = card.dataset.type || '';
+      var matchType = (activeFilter === 'all') || (type === activeFilter);
+      var matchKw = !kw || title.indexOf(kw) > -1 || type.toLowerCase().indexOf(kw) > -1;
+      var show = matchType && matchKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visibleCount++;
+    });
+    noResult.hidden = visibleCount !== 0;
+    if(kw && visibleCount === 0){ showToast('当前未找到“' + input.value.trim() + '”相关场次'); }
+  }
+  searchBtn.addEventListener('click', applyFilter);
+  input.addEventListener('input', applyFilter);
+
+  /* 类型标签筛选 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  /* 点赞 & 收藏 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like');
+    if(likeBtn){
+      var numEl = likeBtn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      var liked = likeBtn.classList.toggle('liked');
+      numEl.textContent = liked ? n + 1 : Math.max(0, n - 1);
+      likeBtn.querySelector('.star').textContent = liked ? '❤️' : '👍';
+      showToast(liked ? '已为这部影片点赞' : '已取消点赞');
+      return;
+    }
+    var saveBtn = e.target.closest('.save');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入我的观影清单' : '已从清单移除');
+    }
+  });
+
+  /* FAQ 展开折叠 */
+  var qaList = Array.prototype.slice.call(document.querySelectorAll('#faqList .qa'));
+  qaList.forEach(function(qa){
+    var btn = qa.querySelector('button');
+    btn.addEventListener('click', function(){
+      var isOpen = qa.classList.contains('open');
+      qaList.forEach(function(item){
+        item.classList.remove('open');
+        item.querySelector('button').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        qa.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = '#' + en.target.id;
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ if(s) io.observe(s); });
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MovieTheater",
+  "name": "米高影院",
+  "alternateName": "米高影院影城",
+  "description": "米高影院品牌官网，提供米高影院影城排片查询、会员权益、观影服务与最新上映资讯。",
+  "url": "https://www.migaocinema.example/",
+  "areaServed": "中国大陆",
+  "openingHours": "Mo-Su 09:30-01:00",
+  "priceRange": "¥¥",
+  "sameAs": []
+}
+</script>
+</body>
+</html>
